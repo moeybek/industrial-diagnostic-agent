@@ -1,0 +1,15 @@
+record_id,date,component,type,description,technician
+MR-001,2025-12-03,pump,inspection,"Annual pump inspection. Case drain flow measured 1.2 l/min (manufacturer limit 3.0 l/min). No abnormal noise. OK.",J. Weber
+MR-002,2026-01-14,cooler,preventive,"Air-oil cooler: fins cleaned with compressed air, fan motor checked. Moderate dust on air side. Recommended cleaning interval in this hall: every 6 months.",A. Novak
+MR-003,2026-02-09,filter,corrective,"Return line filter clogging indicator red. Filter element replaced. Oil sample taken.",J. Weber
+MR-004,2026-02-23,oil,inspection,"Oil analysis result for sample from MR-003: ISO 4406 cleanliness 19/17/14 (target 17/15/12). Viscosity OK. Recommendation: check filter more often.",External lab
+MR-005,2026-04-20,valve,corrective,"Operator reported cylinder movement starting late. Directional valve solenoid connector found loose and pin bent. Connector replaced. Switching time back to normal.",A. Novak
+MR-006,2026-05-11,accumulator,inspection,"Nitrogen pre-charge pressure measured 121 bar (nominal 130 bar). Recharged to 130 bar. Bladder visually OK.",J. Weber
+MR-007,2026-06-30,pump,inspection,"Case drain flow measured 2.1 l/min (limit 3.0 l/min). Increase since December. Monitor every 3 months.",J. Weber
+MR-008,2026-07-22,cooler,corrective,"High oil temperature alarm (58 °C) during summer heat. Cooler air side heavily fouled, cleaned. Temperature back to 45 °C after 1 hour.",A. Novak
+MR-009,2026-08-18,sensor,calibration,"Pressure transmitters PS1-PS6 calibration check. All within ±0.5 % of reading.",Metrology
+MR-010,2026-09-15,valve,inspection,"Valve switching time measured during routine check: within specification. Slight contamination on spool noted, valve flushed.",A. Novak
+MR-011,2026-10-21,pump,inspection,"Case drain flow 2.6 l/min, rising trend (see MR-001, MR-007). Pump overhaul planned for next production shutdown. Spare seal kit ordered.",J. Weber
+MR-012,2026-11-04,accumulator,inspection,"Annual accumulator inspection postponed: spare bladder not in stock. Pre-charge not measured.",J. Weber
+MR-013,2026-11-18,general,preventive,"Monthly walk-around. Hoses OK. Minor weeping at return line fitting, tightened. Oil level OK. Cooler fan running.",A. Novak
+MR-014,2026-11-24,general,observation,"Shift report: operator mentions station seems slower than usual at end of shift. No action taken, to be monitored.",Shift B

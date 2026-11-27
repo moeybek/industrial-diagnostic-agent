@@ -1,4 +1,23 @@
+# Data
 pandas
 numpy
 matplotlib
 ipykernel
+
+# Agent (LangChain + OpenAI)
+langchain
+langchain-openai
+python-dotenv
+
+# Knowledge base (RAG)
+langchain-chroma
+langchain-text-splitters
+chromadb
+pypdf
+beautifulsoup4
+
+# Web UI
+streamlit
+
+# Tests
+pytest

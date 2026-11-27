@@ -2,6 +2,7 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Dataset (531 MB) - download it yourself, see README
 condition+monitoring+of+hydraulic+systems/
@@ -10,8 +11,20 @@ condition+monitoring+of+hydraulic+systems/
 Condition monitoring of hydraulic systems - UCI Machine Learning Repository.html
 Condition monitoring of hydraulic systems - UCI Machine Learning Repository_files/
 
-# Secrets (needed from week 3 on)
+# Third-party manuals are copyrighted: keep them local, don't publish them
+docs/manuals/*.pdf
+docs/manuals/*.html
+
+# Generated files (rebuilt automatically)
+data/processed/
+vectorstore/
+feedback/
+
+# Secrets
 .env
 
 # macOS
 .DS_Store
+
+# Claude Code local launch config
+.claude/
