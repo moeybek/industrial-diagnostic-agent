@@ -112,16 +112,10 @@ The third-party manuals are copyrighted, so they are kept out of git (see `.giti
 dataset and unzip it into this folder, so you have `condition+monitoring+of+hydraulic+systems/PS1.txt` etc.
 
 **2. Manuals.** Parker blocks automated downloads, so open the three Parker links above in
-your browser and save the PDFs into `docs/manuals/` with these names:
-
-```
-docs/manuals/parker_hydraulic_power_units_installation_maintenance.pdf
-docs/manuals/parker_P1_PD_18cc-140cc_service_manual.pdf
-docs/manuals/parker_HY13-1521_tandem_pump_service_manual.pdf
-```
-
-(The Bosch Rexroth page is already in `docs/manuals/`. Any other PDF you put in that
-folder is picked up too.)
+your browser and save the PDFs into `docs/manuals/`, keeping their original file names.
+Save the Bosch Rexroth web page as `docs/manuals/boschrexroth_failures_causes_and_advices.html`
+(web pages are read as HTML; their text is extracted automatically).
+Any other PDF, HTML, Markdown or text file in that folder is picked up too.
 
 **3. Python environment.**
 
@@ -208,6 +202,25 @@ pump and accumulator faults, so `detect_anomalies` checks both.
   after an overhaul. Apart from this, the agent never sees the labels.
 - **Lab rig, not a production line.** Faults were set deliberately in a planned
   sequence, not caused by natural wear.
+
+## Known weaknesses (first real runs, `gpt-4.1-mini`)
+
+| Question | Truth (labels) | Agent's top hypothesis |
+|---|---|---|
+| Cycle 125, first prompt | Cooler 3 % | ❌ Pump (high), misled by PS4 = 0 bar and the pump records |
+| Cycle 125, improved prompt | Cooler 3 % | ✅ Cooler (high), pump second with contradicting evidence |
+| Last 24 hours | Several overlapping faults (cooler 20 %, accumulator, valve, pump phases) | ❌ Pump (high) |
+
+Observed failure modes:
+
+- **Anchoring** on the sensor with the largest deviation (PS4 reads 0 bar in most cycles).
+- **Confirmation from history:** the synthetic pump records are taken as proof.
+- **Overlapping faults:** the "last 24 hours" window mixes several fault phases; the agent
+  looks for one cause.
+- **Ignored rules:** sometimes leaves `contradicting_evidence` empty despite the prompt.
+
+Single runs are anecdotes. The next step is an evaluation set of labelled cycles to
+measure accuracy systematically before changing prompts, tools or the model.
 
 ## Roadmap
 

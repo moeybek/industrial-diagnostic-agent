@@ -19,6 +19,7 @@ import sys
 from collections.abc import Callable
 
 from langchain.agents import create_agent
+from langchain.agents.middleware import ToolCallLimitMiddleware
 from langchain.agents.structured_output import ToolStrategy
 from langchain_openai import ChatOpenAI
 
@@ -26,7 +27,9 @@ from diagnostic_agent import config
 from diagnostic_agent.report import DiagnosticReport
 from diagnostic_agent.tools import ALL_TOOLS
 
-MAX_STEPS = 40  # safety limit so the agent can never loop forever
+# Two safety limits, so an investigation always ends with a report:
+TOOL_BUDGET = 15  # after 15 tool calls, further calls are blocked -> the agent must write the report
+MAX_STEPS = 60    # hard stop for the whole graph (each tool call = 2 steps: model + tools)
 
 
 def system_prompt() -> str:
@@ -47,12 +50,20 @@ HOW TO INVESTIGATE
 2. Look closer at the abnormal sensors: get_sensor_trend (when did it start? getting
    worse?) and get_historical_statistics (what is normal?).
 3. Think about which components could physically explain the pattern of abnormal
-   sensors. Consider more than one hypothesis.
+   sensors. Consider more than one hypothesis. For EACH hypothesis, list the symptoms
+   you would expect if it were true, then check them against the data, including the
+   NORMAL sensors. An expected symptom that is missing is contradicting evidence.
 4. Check search_maintenance_records for related past repairs and incidents.
 5. Use search_technical_documents to find causes, symptoms and checks in the manuals.
-   Search several times with specific queries.
+   The manuals do not know our sensor names (PS4, TS1, ...): search by physical
+   symptom and component, e.g. "high oil temperature cooler" or "pump internal leakage".
 6. Ask yourself: is there enough evidence to rank the hypotheses? If not, gather more.
    Then write the report.
+
+BUDGET
+You have at most {TOOL_BUDGET} tool calls. Plan them. Do not repeat a search that already
+returned nothing useful. If a tool says the limit is reached, write the report right away
+with the evidence you have and mention what you could not check under uncertainties.
 
 RULES FOR EVIDENCE
 - Every number in the report must come from a tool result. Never invent values.
@@ -61,6 +72,11 @@ RULES FOR EVIDENCE
   them as independent confirmation.
 - Many sensors can deviate at once because one fault affects the whole circuit
   (e.g. oil temperature changes viscosity). Look for the most likely primary cause.
+- The sensor with the largest deviation is not automatically the root cause. Do not
+  build a diagnosis on one sensor whose position in the circuit you do not know.
+- Maintenance history is context, not proof. The current sensor evidence decides.
+- Confidence "high" only if the expected symptoms are present AND nothing important
+  contradicts the hypothesis. Never leave contradicting_evidence empty without checking.
 - Be honest about uncertainty. The engineer validates your report before any action.
 - If a tool returns an ERROR, read it and call the tool again correctly.
 """
@@ -73,6 +89,7 @@ def build_agent(model=None):
         tools=ALL_TOOLS,
         system_prompt=system_prompt(),
         response_format=ToolStrategy(DiagnosticReport),
+        middleware=[ToolCallLimitMiddleware(run_limit=TOOL_BUDGET, exit_behavior="continue")],
     )
 
 

@@ -269,8 +269,15 @@ def detect_anomalies(start_cycle: int, end_cycle: int | None = None) -> dict:
         if end_cycle > start_cycle:
             first = int(is_abnormal.idxmax())
             entry["percent_of_cycles_abnormal"] = round(100 * float(is_abnormal.mean()), 1)
-            entry["first_abnormal_cycle"] = first
-            entry["first_abnormal_time"] = _timestamp(first)
+            if is_abnormal.iloc[0]:
+                # Abnormal from the very first cycle of the window: we do NOT know when it
+                # started. Saying "started at start_cycle" would be a false onset.
+                entry["onset"] = (
+                    "already abnormal at the start of this window; "
+                    "analyse earlier cycles to find when it began"
+                )
+            else:
+                entry["onset"] = f"first abnormal at cycle {first} ({_timestamp(first)})"
         abnormal.append(entry)
 
     abnormal.sort(key=lambda e: max(abs(e["level_z_score"]), e["shape_score"]), reverse=True)
@@ -279,7 +286,8 @@ def detect_anomalies(start_cycle: int, end_cycle: int | None = None) -> dict:
         "time_window": f"{_timestamp(start_cycle)} to {_timestamp(end_cycle)}",
         "how_to_read": "level_z_score: how far the average is from normal (|z|>3 abnormal). "
         "shape_score: how different the curve over the cycle is from the normal curve "
-        "(1 = typical, >3 abnormal). For a range, the scores are medians over the cycles.",
+        "(1 = typical, >3 abnormal). For a range, the scores are medians over the cycles. "
+        "normal_sensors are evidence too: a hypothesis that predicts a change in them is weakened.",
         "abnormal_sensors": abnormal,
         "normal_sensors": normal,
     }

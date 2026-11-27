@@ -36,10 +36,17 @@ def test_valve_fault_shows_as_shape_deviation_of_ps2():
     assert abs(ps2["level_z_score"]) < 3  # the average barely changes, the curve does
 
 
-def test_range_reports_first_abnormal_cycle():
+def test_range_reports_onset():
     first, last = config.cycles_in_last_hours(24)
     result = sensor_data.detect_anomalies(first, last)
-    assert all("first_abnormal_cycle" in a for a in result["abnormal_sensors"])
+    assert all("onset" in a for a in result["abnormal_sensors"])
+
+
+def test_no_false_onset_when_abnormal_from_window_start():
+    # PS4 is already abnormal before cycle 766. The tool must not claim it "started" at 766.
+    result = sensor_data.detect_anomalies(766, 2205)
+    ps4 = next(a for a in result["abnormal_sensors"] if a["sensor"] == "PS4")
+    assert ps4["onset"].startswith("already abnormal")
 
 
 def test_invalid_cycle_raises():

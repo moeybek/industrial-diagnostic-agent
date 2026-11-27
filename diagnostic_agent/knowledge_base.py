@@ -23,17 +23,17 @@ COLLECTION_NAME = "technical_documents"
 # Readable titles and sources for the reference list in the report.
 # Files that are not listed here still work; they get their file name as title.
 KNOWN_DOCUMENTS = {
-    "parker_hydraulic_power_units_installation_maintenance.pdf": (
+    "hydraulic-power-units-installation-maintenance-manual.pdf": (
         "Parker - Hydraulic Power Units: Installation & Maintenance Manual",
         "https://www.parker.com/content/dam/Parker-com/Literature/Hydraulic-Pump-Division/"
         "Power-Units-Files/hydraulic-power-units-installation-maintenance-manual.pdf",
     ),
-    "parker_P1_PD_18cc-140cc_service_manual.pdf": (
+    "P1-PD-18cc-140cc-Service-Manual.pdf": (
         "Parker - P1/PD 18cc-140cc Pump Service Manual",
         "https://www.parker.com/content/dam/Parker-com/Literature/Hydraulic-Pump-Division/"
         "P1-PD-18cc-140cc-Service-Manual.pdf",
     ),
-    "parker_HY13-1521_tandem_pump_service_manual.pdf": (
+    "HY13-1521-HP2-Tandem-Pump-Service-Manual-FINAL.pdf": (
         "Parker - HY13-1521 Tandem Pump Service Manual",
         "https://www.parker.com/content/dam/Parker-com/Literature/Pump---Motor-Division/"
         "Service-Manuals/PDFs/HY13-1521-HP2-Tandem-Pump-Service-Manual-FINAL.pdf",
